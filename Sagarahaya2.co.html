@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d2424">
+  <title>Sagarahaya — Handcrafted Aromatic Candles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d2424;
+      --deep: #09201f;
+      --cream: #f4efe3;
+      --paper: #fbf8ef;
+      --gold: #d6b06f;
+      --sage: #aebbb0;
+      --line: rgba(13, 36, 36, .14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body { background: var(--paper); color: var(--ink); font: 400 15px/1.7 var(--sans); }
+    body.locked { overflow: hidden; }
+    button, a { color: inherit; }
+    button { border: 0; background: none; font: inherit; cursor: pointer; }
+    img { display: block; width: 100%; }
+    a { text-decoration: none; }
+
+    .shell { max-width: 1280px; margin-inline: auto; }
+    .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+    .section-title { font: 400 56px/.92 var(--serif); letter-spacing: -.025em; }
+    .section-title em { color: #7d8b7f; font-weight: 400; }
+
+    .topbar {
+      height: 76px;
+      padding-inline: clamp(20px, 5vw, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 20;
+      color: var(--cream);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font: 500 17px var(--serif); letter-spacing: .08em; text-transform: uppercase; }
+    .brand-mark { width: 19px; aspect-ratio: 1; border: 1px solid rgba(244,239,227,.5); border-radius: 50%; display: grid; place-items: center; }
+    .brand-mark::before { content: ""; width: 5px; height: 9px; border-radius: 70% 30% 70% 30%; background: var(--gold); transform: rotate(45deg); }
+    .nav-actions { display: flex; align-items: center; gap: 22px; font-size: 12px; }
+    .bag-button { position: relative; }
+    .bag-button span { margin-left: 3px; }
+
+    .hero {
+      min-height: 780px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--deep);
+      color: var(--cream);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5,22,22,.15), rgba(5,22,22,.65)),
+        url("image/hero-candle-photography0.png") center 58% / cover;
+      filter: brightness(.58) saturate(.82);
+      transform: scale(1.02);
+    }
+    .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 52%, transparent 0 12%, rgba(5,22,22,.38) 62%, rgba(5,22,22,.72) 100%); }
+    .hero-content { position: relative; z-index: 2; text-align: center; margin-top: 36px; text-shadow: 0 2px 28px rgba(0,0,0,.32); }
+    .hero h1 { font: 400 clamp(76px, 10vw, 132px)/.72 var(--serif); letter-spacing: .02em; }
+    .hero p { margin: 28px 0 34px; color: rgba(244,239,227,.75); font: italic 400 17px var(--serif); letter-spacing: .04em; }
+    .hero-actions { display: flex; justify-content: center; align-items: center; gap: 26px; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding-inline: 24px; border: 1px solid currentColor; font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; transition: .25s ease; }
+    .button:hover { background: var(--cream); color: var(--ink); }
+    .text-link { border-bottom: 1px solid rgba(244,239,227,.5); padding-bottom: 4px; font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
+
+    .ticker { height: 58px; overflow: hidden; display: flex; align-items: center; background: var(--deep); color: rgba(244,239,227,.78); border-top: 1px solid rgba(244,239,227,.08); }
+    .ticker-track { width: max-content; display: flex; animation: ticker 24s linear infinite; }
+    .ticker span { display: inline-flex; align-items: center; gap: 24px; padding-right: 24px; white-space: nowrap; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .ticker i { color: var(--gold); font-style: normal; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .manifesto { min-height: 220px; display: grid; place-items: center; text-align: center; padding: 44px 24px; background: var(--cream); }
+    .manifesto blockquote { max-width: 760px; font: italic 400 30px/1.35 var(--serif); }
+    .manifesto .star { color: #9aa69a; margin-bottom: 12px; }
+
+    .collection { padding: 92px clamp(20px, 5vw, 72px); }
+    .collection-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 40px; }
+    .collection-head .eyebrow { color: #77877b; margin-bottom: 12px; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 52px); }
+    .product-image { height: 580px; overflow: hidden; background: #eee7d9; }
+    .product-image img { height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .product:hover .product-image img { transform: scale(1.025); }
+    .product-meta { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; padding-top: 22px; }
+    .product-meta .eyebrow { color: #899488; }
+    .product-meta h3 { grid-column: 1; font: 500 38px/1 var(--serif); }
+    .product-meta .price { grid-column: 2; grid-row: 1 / 3; align-self: center; font: 500 18px var(--serif); }
+    .product-meta p { grid-column: 1 / -1; max-width: 520px; color: #66736a; font-size: 13px; }
+    .notes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+    .notes span { border: 1px solid var(--line); border-radius: 100px; padding: 6px 10px; color: #66736a; font-size: 9px; letter-spacing: .09em; text-transform: uppercase; }
+    .add-button { grid-column: 1 / -1; height: 48px; margin-top: 8px; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: space-between; padding-inline: 18px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; transition: .25s; }
+    .add-button:hover { background: var(--ink); color: var(--paper); }
+
+    .stats { min-height: 170px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; border-block: 1px solid var(--line); background: #f1eddf; }
+    .stat { text-align: center; border-right: 1px solid var(--line); }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; font: 400 38px/1 var(--serif); }
+    .stat span { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: #748077; }
+
+    .story { display: grid; grid-template-columns: 1.08fr .92fr; min-height: 620px; }
+    .story-image { min-height: 620px; overflow: hidden; }
+    .story-image img { height: 100%; object-fit: cover; }
+    .story-copy { display: flex; flex-direction: column; justify-content: center; align-items: start; padding: clamp(44px, 8vw, 96px); background: #e9ecE3; }
+    .story-copy .eyebrow { color: #7d8b7f; margin-bottom: 16px; }
+    .story-copy h2 { max-width: 470px; margin-bottom: 24px; }
+    .story-copy p { max-width: 520px; color: #5f6e64; margin-bottom: 16px; font-size: 14px; }
+    .story-values { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .story-values span { border: 1px solid rgba(13,36,36,.16); padding: 7px 11px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+
+    .testimonials { padding: 92px clamp(20px, 5vw, 72px); text-align: center; background: var(--paper); }
+    .testimonials > .eyebrow { color: #7d8b7f; margin-bottom: 12px; }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 42px; border-block: 1px solid var(--line); }
+    .review { min-height: 260px; display: flex; flex-direction: column; justify-content: center; padding: 34px; border-right: 1px solid var(--line); }
+    .review:last-child { border: 0; }
+    .stars { color: #b08d54; letter-spacing: .18em; font-size: 10px; }
+    .review blockquote { margin: 20px 0; font: italic 400 21px/1.35 var(--serif); }
+    .review strong { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .review span { color: #879287; font-size: 10px; }
+
+    .closing { min-height: 400px; display: grid; place-items: center; text-align: center; color: var(--cream); background: linear-gradient(rgba(9,32,31,.68), rgba(9,32,31,.68)), url("image/slow-coastal-living-photo0.png") center/cover; }
+    .closing h2 { max-width: 620px; margin: 12px auto 22px; }
+    .closing p { max-width: 520px; margin: 0 auto 28px; color: rgba(244,239,227,.78); font-size: 13px; }
+    .closing .button { color: var(--cream); }
+
+    footer { background: var(--deep); color: var(--cream); padding: 64px clamp(20px, 5vw, 72px) 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+    .footer-brand p { max-width: 360px; margin-top: 16px; color: rgba(244,239,227,.58); font-size: 12px; }
+    footer h3 { margin-bottom: 12px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    footer li { list-style: none; color: rgba(244,239,227,.65); font-size: 12px; margin: 7px 0; }
+    .copyright { margin-top: 48px; padding-top: 18px; border-top: 1px solid rgba(244,239,227,.1); display: flex; justify-content: space-between; color: rgba(244,239,227,.42); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+
+    .drawer-mask { position: fixed; inset: 0; z-index: 40; background: rgba(5,20,20,.42); opacity: 0; visibility: hidden; transition: .35s; }
+    .drawer-mask.open { opacity: 1; visibility: visible; }
+    .drawer { position: fixed; z-index: 41; top: 0; right: 0; width: min(420px, 92vw); height: 100%; background: var(--paper); transform: translateX(100%); transition: transform .45s cubic-bezier(.2,.7,.2,1); display: flex; flex-direction: column; }
+    .drawer.open { transform: none; }
+    .drawer-head { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--line); }
+    .drawer-head h2 { font: 400 28px var(--serif); }
+    .drawer-close { font-size: 24px; line-height: 1; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 22px 28px; }
+    .cart-empty { color: #7a867d; padding: 32px 0; text-align: center; }
+    .cart-item { display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cart-item img { height: 74px; object-fit: cover; }
+    .cart-item h3 { font: 500 20px var(--serif); }
+    .cart-item small { color: #7a867d; }
+    .cart-item button { color: #718078; font-size: 10px; text-decoration: underline; }
+    .cart-item .item-price { font: 500 15px var(--serif); }
+    .drawer-foot { padding: 20px 28px 28px; border-top: 1px solid var(--line); }
+    .drawer-total { display: flex; justify-content: space-between; margin-bottom: 14px; font: 500 20px var(--serif); }
+    .checkout { width: 100%; height: 52px; background: var(--ink); color: var(--cream); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+    .checkout:disabled { opacity: .45; cursor: not-allowed; }
+    .toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--cream); padding: 12px 18px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none; transition: .35s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 760px) {
+      .topbar { height: 64px; }
+      .nav-actions { gap: 14px; }
+      .nav-actions .menu-label { display: none; }
+      .hero { min-height: 690px; }
+      .hero::before { background-position: 50% 50%; }
+      .hero h1 { font-size: clamp(58px, 19vw, 82px); }
+      .hero p { margin-block: 24px 30px; }
+      .hero-actions { gap: 18px; }
+      .button { padding-inline: 18px; }
+      .ticker { height: 52px; }
+      .manifesto { min-height: 180px; }
+      .manifesto blockquote { font-size: 23px; }
+      .collection { padding-block: 64px; }
+      .collection-head { margin-bottom: 28px; }
+      .section-title { font-size: 44px; }
+      .product-grid { grid-template-columns: 1fr; gap: 48px; }
+      .product-image { height: 480px; }
+      .product-meta h3 { font-size: 34px; }
+      .stats { grid-template-columns: repeat(2, 1fr); min-height: 220px; }
+      .stat { height: 110px; display: grid; align-content: center; border-bottom: 1px solid var(--line); }
+      .stat:nth-child(2) { border-right: 0; }
+      .story { grid-template-columns: 1fr; }
+      .story-image { min-height: 480px; }
+      .story-copy { min-height: 480px; }
+      .testimonials { padding-block: 64px; }
+      .reviews { grid-template-columns: 1fr; }
+      .review { min-height: 220px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .review:last-child { border-bottom: 0; }
+      .closing { min-height: 360px; padding-inline: 20px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 430px) {
+      .hero { min-height: 640px; }
+      .topbar { padding-inline: 16px; }
+      .hero-content { max-width: calc(100% - 24px); }
+      .hero h1 {
+        max-width: 100%;
+        font-size: clamp(44px, 14vw, 58px);
+        line-height: .78;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+      .hero-actions { flex-direction: column; }
+      .product-image { height: 430px; }
+      .story-image { min-height: 420px; }
+      .story-copy { padding-inline: 24px; }
+      .collection { padding-inline: 16px; }
+      .testimonials { padding-inline: 16px; }
+      footer { padding-inline: 20px; }
+      .copyright { display: block; }
+      .copyright span { display: block; margin-top: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="Sagarahaya home">
+      <span class="brand-mark"></span>
+      Sagarahaya
+    </a>
+    <nav class="nav-actions" aria-label="Primary">
+      <button class="bag-button" type="button" onclick="toggleCart(true)">Bag <span id="cart-count">(0)</span></button>
+      <a class="menu-label" href="#collection">Menu</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">SAGARAHAYA</h1>
+        <p>Handcrafted Aromatic Candles</p>
+        <div class="hero-actions">
+          <a class="button" href="#collection">Shop the collection</a>
+          <a class="text-link" href="#story">Our story</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Product highlights">
+      <div class="ticker-track">
+        <span><i>✦</i> Handcrafted Soy Wax <i>✦</i> 40 Hour Burn <i>✦</i> Pure Essential Oils <i>✦</i> Cotton Wick <i>✦</i> School Project Ujian Praktek</span>
+        <span aria-hidden="true"><i>✦</i> Handcrafted Soy Wax <i>✦</i> 40 Hour Burn <i>✦</i> Pure Essential Oils <i>✦</i> Cotton Wick <i>✦</i> School Project Ujian Praktek</span>
+      </div>
+    </div>
+
+    <section class="manifesto reveal">
+      <div>
+        <div class="star">✦</div>
+        <blockquote>“Every flame we craft carries the memory of an ocean breeze — warmth, calm, and the timeless rhythm of the sea.”</blockquote>
+      </div>
+    </section>
+
+    <section class="collection" id="collection">
+      <div class="collection-head reveal">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2 class="section-title">Two scents.<br><em>One soul.</em></h2>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <article class="product reveal">
+          <div class="product-image">
+            <img src="image/coffee-product-photo0.png" alt="Sagarahaya Coffee candle">
+          </div>
+          <div class="product-meta">
+            <p class="eyebrow">Morning coastal brew</p>
+            <h3>No.01 Coffee</h3>
+            <p class="price">Rp85.000</p>
+            <p>Rich, velvet-dark aromas of freshly roasted coffee beans, intertwined with warm vanilla and driftwood — a grounding ritual for sacred mornings by the shore.</p>
+            <div class="notes"><span>Dark roast</span><span>Vanilla bean</span><span>Driftwood</span><span>Sea mist</span></div>
+            <button class="add-button" type="button" onclick="addToCart('coffee')"><span>Add to bag</span><span>＋</span></button>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-image">
+            <img src="image/lavender-product-photo0.png" alt="Sagarahaya Lavender candle">
+          </div>
+          <div class="product-meta">
+            <p class="eyebrow">Twilight tide</p>
+            <h3>No.02 Lavender</h3>
+            <p class="price">Rp85.000</p>
+            <p>Cascading waves of French lavender kissed by sea salt and white musk — an ethereal retreat for quiet evenings when the tide comes in and the world slows down.</p>
+            <div class="notes"><span>French lavender</span><span>Sea salt</span><span>White musk</span><span>Violet leaf</span></div>
+            <button class="add-button" type="button" onclick="addToCart('lavender')"><span>Add to bag</span><span>＋</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="stats reveal" aria-label="Sagarahaya at a glance">
+      <div class="stat"><strong>100%</strong><span>Natural soy wax</span></div>
+      <div class="stat"><strong>40</strong><span>Burn hours</span></div>
+      <div class="stat"><strong>2</strong><span>Signatures</span></div>
+      <div class="stat"><strong>∞</strong><span>Cozy moments</span></div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image reveal">
+        <img src="image/slow-coastal-living-photo0.png" alt="A candle beside a coastal window">
+      </div>
+      <div class="story-copy reveal">
+        <p class="eyebrow">Our story</p>
+        <h2 class="section-title">Born from the spirit <em>of the ocean</em></h2>
+        <p><strong>Sagarahaya</strong> — from the Sanskrit <em>sagara</em> (ocean) and <em>haya</em> (life force). We are a small team who believes scent can transform an ordinary moment.</p>
+        <p>Each candle is poured by hand using natural soy wax and pure essential oils. No shortcuts. No compromises.</p>
+        <div class="story-values"><span>Soy wax</span><span>Essential oils</span><span>Cotton wick</span><span>Hand poured</span></div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <p class="eyebrow reveal">Testimonials</p>
+      <h2 class="section-title reveal">Loved by our community</h2>
+      <div class="reviews reveal">
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <blockquote>“The Coffee scent is warm, grounding, and utterly divine.”</blockquote>
+          <strong>Rania Putri</strong><span>Jakarta</span>
+        </article>
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Lavender fills the whole room. It has become my sacred evening ritual.”</blockquote>
+          <strong>Dimas Aryo</strong><span>Bandung</span>
+        </article>
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Bought both for my mom. It was the most thoughtful gift I could find.”</blockquote>
+          <strong>Siti Aulia</strong><span>Surabaya</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing reveal">
+      <div>
+        <p class="eyebrow">✦ Limited moments, handmade ✦</p>
+        <h2 class="section-title">Light your <em>moment</em> today</h2>
+        <p>Both scents are available now. Transform any space into your coastal sanctuary.</p>
+        <a class="button" href="#collection">Shop now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark"></span>Sagarahaya</a>
+        <p>Handcrafted aromatic candles inspired by the sea. Made with love by students, for everyone who deserves a beautiful moment.</p>
+      </div>
+      <div>
+        <h3>Collection</h3>
+        <ul><li>No.01 Coffee</li><li>No.02 Lavender</li></ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul><li>hello@sagarahaya.id</li><li>@sagarahaya.candle</li><li>Indonesia</li></ul>
+      </div>
+    </div>
+    <div class="copyright"><p>© 2026 Sagarahaya. All rights reserved.</p><span>Ujian Praktek — School Project</span></div>
+  </footer>
+
+  <div class="drawer-mask" id="drawer-mask" onclick="toggleCart(false)"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your bag</h2>
+      <button class="drawer-close" type="button" onclick="toggleCart(false)" aria-label="Close bag">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Total</span><span id="cart-total">Rp0</span></div>
+      <button class="checkout" id="checkout" type="button" onclick="checkout()">Checkout</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const products = {
+      coffee: { name: "No.01 Coffee", price: 85000, image: "image/coffee-product-photo0.png" },
+      lavender: { name: "No.02 Lavender", price: 85000, image: "image/lavender-product-photo0.png" }
+    };
+
+    let cart = loadCart();
+    let toastTimer;
+
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("sagarahaya-cart"));
+        return saved && typeof saved === "object" ? saved : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem("sagarahaya-cart", JSON.stringify(cart));
+    }
+
+    function formatRupiah(amount) {
+      return "Rp" + amount.toLocaleString("id-ID");
+    }
+
+    function cartCount() {
+      return Object.values(cart).reduce((total, quantity) => total + quantity, 0);
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      renderCart();
+      showToast(products[id].name + " added to your bag");
+    }
+
+    function removeFromCart(id) {
+      delete cart[id];
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      document.getElementById("cart-count").textContent = "(" + cartCount() + ")";
+      const container = document.getElementById("cart-items");
+      const entries = Object.entries(cart).filter(([, quantity]) => quantity > 0);
+
+      if (!entries.length) {
+        container.innerHTML = '<p class="cart-empty">Your bag is waiting for a little flame.</p>';
+      } else {
+        container.innerHTML = entries.map(([id, quantity]) => {
+          const product = products[id];
+          return `
+            <article class="cart-item">
+              <img src="${product.image}" alt="">
+              <div>
+                <h3>${product.name}</h3>
+                <small>Quantity: ${quantity}</small><br>
+                <button type="button" onclick="removeFromCart('${id}')">Remove</button>
+              </div>
+              <span class="item-price">${formatRupiah(product.price * quantity)}</span>
+            </article>`;
+        }).join("");
+      }
+
+      const total = entries.reduce((sum, [id, quantity]) => sum + products[id].price * quantity, 0);
+      document.getElementById("cart-total").textContent = formatRupiah(total);
+      document.getElementById("checkout").disabled = entries.length === 0;
+    }
+
+    function toggleCart(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("drawer-mask").classList.toggle("open", open);
+      document.getElementById("drawer").setAttribute("aria-hidden", String(!open));
+      document.body.classList.toggle("locked", open);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function checkout() {
+      showToast("Checkout is ready for your next integration");
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+    renderCart();
+  </script>
+</body>
+</html>
